@@ -1,0 +1,1 @@
+npx expo install react-native-gifted-charts expo-linear-gradient react-native-svg

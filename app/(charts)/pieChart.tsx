@@ -1,14 +1,26 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+import { PieChart } from "react-native-gifted-charts";
 
 export default function TabOneScreen() {
+
+  const data=[ {value:50}, {value:80}, {value:90}, {value:70} ]
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
+      
+      <PieChart 
+        data={data}
+        radius={100}
+        shadow={true}
+        shadowColor={""}
+        backgroundColor='#ffffff'
+        showText={true}
+        textColor='#ff0000'
+        textSize={20}
+      />
+
     </View>
   );
 }
@@ -28,4 +40,5 @@ const styles = StyleSheet.create({
     height: 1,
     width: '80%',
   },
+
 });
